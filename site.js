@@ -17,7 +17,7 @@ class Site {
     this.form = document.forms.contact;
     this.replay = () => { this.pop(); this.echo(this.hero); };
     this.frame = (now) => { this.draw(now); this.raf = requestAnimationFrame(this.frame); };
-    [this.hero, this.contact].forEach((stage) => {
+    [this.hero, this.contact].filter(Boolean).forEach((stage) => {
       for (let i = 1; i < 64; i++) stage.appendChild(stage.children[0].cloneNode(true));
     });
     const clicks = { toggle: () => this.setOpen(!this.open), close: () => this.setOpen(false), replay: this.replay };
